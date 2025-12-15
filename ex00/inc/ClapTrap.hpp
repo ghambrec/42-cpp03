@@ -6,7 +6,7 @@
 /*   By: ghambrec <ghambrec@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 09:27:17 by ghambrec          #+#    #+#             */
-/*   Updated: 2025/12/15 09:54:23 by ghambrec         ###   ########.fr       */
+/*   Updated: 2025/12/15 10:50:15 by ghambrec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,10 @@
 class ClapTrap
 {
 	private:
-		std::string	name_;
-		int			hit_points_;
-		int			energy_points_;
-		int			attack_damage_;
+		std::string		name_;
+		unsigned int	hit_points_;
+		unsigned int	energy_points_;
+		unsigned int	attack_damage_;
 
 	public:
 		ClapTrap() = delete; // contructor delete

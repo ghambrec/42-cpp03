@@ -6,7 +6,7 @@
 /*   By: ghambrec <ghambrec@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 09:27:16 by ghambrec          #+#    #+#             */
-/*   Updated: 2025/12/15 09:57:48 by ghambrec         ###   ########.fr       */
+/*   Updated: 2025/12/15 10:54:22 by ghambrec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,9 @@ ClapTrap::ClapTrap(const ClapTrap &other)
 		hit_points_(other.hit_points_),
 		energy_points_(other.energy_points_),
 		attack_damage_(other.attack_damage_)
-{}
+{
+	std::cout << "Copy constructor for ClapTrap " << name_ << " called\n";
+}
 
 ClapTrap& ClapTrap::operator=(const ClapTrap &other)
 {
@@ -37,6 +39,7 @@ ClapTrap& ClapTrap::operator=(const ClapTrap &other)
 		energy_points_ = other.energy_points_;
 		attack_damage_ = other.attack_damage_;
 	}
+	std::cout << "Copy assignment operator for ClapTrap " << name_ << " called\n";
 	return (*this);
 }
 
@@ -47,16 +50,49 @@ ClapTrap::~ClapTrap()
 
 void ClapTrap::attack(const std::string &target)
 {
-	std::cout << "ClapTrap " << name_ << " attacks " << target << ", causing " << attack_damage_ << " points of damage!\n";
-	
+	std::cout << "ClapTrap " << name_ << " ";
+
+	if (hit_points_ == 0)
+	{
+		std::cout << "can't attack - no hit points left (dead)\n";
+		return ;
+	}
+	if (energy_points_ == 0)
+	{
+		std::cout << "can't attack - no energy points left\n";
+		return ;
+	}
+	energy_points_--;
+	std::cout << "attacks " << target << ", causing " << attack_damage_ << " points of damage!\n";
 }
 
 void ClapTrap::takeDamage(unsigned int amount)
 {
-	std::cout << "TODO take damage";
+	std::cout << "ClapTrap " << name_ << " ";
+	if (hit_points_ == 0)
+	{
+		std::cout << "don't take damage - is already dead\n";
+		return ;
+	}
+	unsigned int damage = amount < hit_points_ ? amount : hit_points_;
+	hit_points_ -= damage;
+	std::cout << "takes " << damage << " damage\n";
 }
 
 void ClapTrap::beRepaired(unsigned int amount)
 {
-	std::cout << "TODO be repaired";
+	std::cout << "ClapTrap " << name_ << " ";
+	if (hit_points_ == 0)
+	{
+		std::cout << "can't repair itself - no hit points left (dead)\n";
+		return ;
+	}
+	if (energy_points_ == 0)
+	{
+		std::cout << "can't repair itself - no energy points left\n";
+		return ;
+	}
+	energy_points_--;
+	hit_points_ += amount;
+	std::cout << "repairs itself by " << amount << " points\n";
 }
