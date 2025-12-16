@@ -6,7 +6,7 @@
 #    By: ghambrec <ghambrec@student.42heilbronn.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/15 09:25:04 by ghambrec          #+#    #+#              #
-#    Updated: 2025/12/15 12:03:01 by ghambrec         ###   ########.fr        #
+#    Updated: 2025/12/16 10:26:38 by ghambrec         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,7 +27,8 @@ NAME = claptrap
 VPATH =	src
 SRCS =	main.cpp \
 		ClapTrap.cpp \
-		ScavTrap.cpp
+		ScavTrap.cpp \
+		FragTrap.cpp
 
 # obejct files
 OBJ_DIR = obj
