@@ -6,7 +6,7 @@
 /*   By: ghambrec <ghambrec@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 09:27:08 by ghambrec          #+#    #+#             */
-/*   Updated: 2025/12/15 12:06:58 by ghambrec         ###   ########.fr       */
+/*   Updated: 2025/12/16 10:37:08 by ghambrec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ int main(void)
 	b.beRepaired(10);
 	b.beRepaired(10);
 	b.beRepaired(10);
+	c.guardGate();
 	b.beRepaired(10);
 	b.beRepaired(10);
 	b.beRepaired(10);
